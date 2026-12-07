@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Warm-tinted neutrals (hue ~70) so the UI sits well next to the cork board.
+   One accent: blue. */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.004 75);
+  --foreground: oklch(0.2 0.01 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.01 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.01 60);
+  --primary: oklch(0.546 0.215 262.9);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.965 0.005 75);
+  --secondary-foreground: oklch(0.25 0.01 60);
+  --muted: oklch(0.962 0.006 75);
+  --muted-foreground: oklch(0.52 0.012 60);
+  --accent: oklch(0.955 0.007 75);
+  --accent-foreground: oklch(0.25 0.01 60);
+  --destructive: oklch(0.577 0.215 27.3);
+  --border: oklch(0.91 0.007 75);
+  --input: oklch(0.91 0.007 75);
+  --ring: oklch(0.6 0.19 262.9);
+}
+
+.dark {
+  --background: oklch(0.17 0.006 60);
+  --foreground: oklch(0.95 0.006 75);
+  --card: oklch(0.215 0.007 60);
+  --card-foreground: oklch(0.95 0.006 75);
+  --popover: oklch(0.235 0.008 60);
+  --popover-foreground: oklch(0.95 0.006 75);
+  --primary: oklch(0.62 0.19 260);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.27 0.008 60);
+  --secondary-foreground: oklch(0.95 0.006 75);
+  --muted: oklch(0.27 0.008 60);
+  --muted-foreground: oklch(0.72 0.01 70);
+  --accent: oklch(0.29 0.009 60);
+  --accent-foreground: oklch(0.95 0.006 75);
+  --destructive: oklch(0.68 0.17 22.2);
+  --border: oklch(1 0.01 75 / 11%);
+  --input: oklch(1 0.01 75 / 15%);
+  --ring: oklch(0.66 0.17 260);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* Visible keyboard focus everywhere, without rings on mouse clicks. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Ink for arrows between notes: dark on cork, light once dark mode dims the cork. */
+:root {
+  --arrow-ink: #292524;
+}
+.dark {
+  --arrow-ink: #e7e5e4;
+}
+
+/* Flash a note to draw attention to it (e.g. after jumping to it from the chat). */
+@keyframes note-flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(37 99 235 / 0);
+  }
+  35% {
+    box-shadow: 0 0 0 10px rgb(37 99 235 / 0.55), 0 20px 40px rgb(0 0 0 / 0.3);
+  }
+}
+.note-flash {
+  animation: note-flash 1.2s ease-out 2;
+}
